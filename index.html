@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness & Reflection Through Astrology</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Professional Glassmorphism Navigation Bar -->
+    <header class="site-header">
+        <div class="nav-container">
+            <div class="brand-title">
+                <span class="brand-icon">✦</span> Wellness & Reflection
+            </div>
+            <nav class="nav-tabs">
+                <a href="#services" class="tab-link">Services</a>
+                <a href="#birth-chart" class="tab-link">Free Birth Chart</a>
+                <a href="#categories" class="tab-link">Categories</a>
+                <a href="#booking" class="tab-link highlight-tab">Book Reading</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Modern Hero Section with Subtle Gradient & Glow -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="badge-tag">✦ ASTROLOGY PRESCRIPTIONS & GUIDANCE</div>
+            <h1>Wellness Through The Language Of Astrology</h1>
+            <p class="hero-desc">Custom cosmic blueprints, deep transit forecasts, and mindful alignment strategies designed to navigate your path forward.</p>
+            <div class="hero-cta-group">
+                <a href="#services" class="btn-primary">Explore Packages</a>
+                <a href="#booking" class="btn-secondary">Schedule Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="content-section">
+        <div class="section-header">
+            <h2>Consultation Prescriptions</h2>
+            <p>Select your personalized reading tier below to begin your journey.</p>
+        </div>
+        <div class="card-container">
+            <div class="card">
+                <div class="card-badge">Essential</div>
+                <h3>Natal Chart Blueprint</h3>
+                <p>Core planetary placements, houses, and personalized reflection notes tailored to your psyche.</p>
+                <p class="price">$50</p>
+                <a href="YOUR_STRIPE_PAYMENT_LINK_1" class="btn-card" target="_blank">Pay & Proceed</a>
+            </div>
+            <div class="card featured-card">
+                <div class="card-badge highlight-badge">Most Popular</div>
+                <h3>Remedial Prescription</h3>
+                <p>Comprehensive transit outlook paired with tailored lifestyle remedies, timing strategies, and focus points.</p>
+                <p class="price">$95</p>
+                <a href="YOUR_STRIPE_PAYMENT_LINK_2" class="btn-card highlight-btn" target="_blank">Pay & Proceed</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section (Cal.com Embed Container) -->
+    <section id="booking" class="content-section">
+        <div class="section-header">
+            <h2>Schedule Your Session</h2>
+            <p>Already completed your payment? Select your preferred time slot below. Please keep your birth date, exact time, and location ready.</p>
+        </div>
+        
+        <div class="booking-wrapper">
+            <!-- Cal.com Inline Embed Code Container -->
+            <div id="my-cal-inline"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Wellness & Reflection Through Astrology. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Script to load Cal.com widget -->
+    <script type="text/javascript">
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; cal.init = function () { p(cal, arguments); }; cal.loaded = true; } p(cal, ar); }; }).window(this, 0, "cal");
+      Cal("init", {styles:{branding:{brandColor:"#FF9933"}}, hideEventTypeDetails: false, layout: "month_view"});
+      Cal.ns.yourEventType = "your-event-slug";
+      Cal.ns.yourEventType.inline({
+        elementRef: document.getElementById("my-cal-inline"),
+        calLink: "your-calcom-username/your-event-slug",
+      });
+    </script>
+</body>
+</html>
