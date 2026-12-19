@@ -71,6 +71,85 @@
     margin-bottom: 1rem;
 }
 
+.reviews-section {
+    width: 100%;
+    margin-top: 2.25rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 153, 51, 0.24);
+    border-radius: 16px;
+    background:
+        linear-gradient(145deg, rgba(38, 18, 11, 0.72), rgba(20, 13, 10, 0.96));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.reviews-section[hidden] {
+    display: none;
+}
+
+.reviews-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 153, 51, 0.16);
+}
+
+.reviews-eyebrow {
+    margin: 0 0 0.15rem;
+    color: #FF9933;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.reviews-summary h3 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 1.65rem;
+}
+
+.reviews-average {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.reviews-average strong {
+    color: #FFD700;
+    font-size: 2.1rem;
+    line-height: 1;
+}
+
+.reviews-average span {
+    margin-top: 0.35rem;
+    color: #9CA3AF;
+    font-size: 0.78rem;
+}
+
+.reviews-empty {
+    padding: 2.25rem 1rem 1.25rem;
+    text-align: center;
+}
+
+.reviews-empty-stars {
+    color: rgba(255, 215, 0, 0.35);
+    font-size: 1.35rem;
+    letter-spacing: 0.12em;
+}
+
+.reviews-empty h4 {
+    margin: 0.75rem 0 0.35rem;
+    color: #FFFFFF;
+}
+
+.reviews-empty p {
+    margin: 0;
+    color: #9CA3AF;
+    font-size: 0.85rem;
+}
+
 .about-card .profile-quote {
     width: 100%;
     max-width: none;
@@ -238,8 +317,10 @@ button.btn-card {
 }
 
 .btn-card:hover {
-    background-color: #FF9933;
+    background: linear-gradient(135deg, #FFD166 0%, #FF9933 55%, #F26B21 100%);
     color: #0b0706;
+    box-shadow: 0 8px 20px rgba(255, 153, 51, 0.28);
+    transform: translateY(-1px);
 }
 
 /* Booking Wrapper */
@@ -419,11 +500,17 @@ button.btn-card {
     border: 0;
     border-radius: 8px;
     padding: 0.75rem 1.25rem;
-    background: #FF9933;
+    background: linear-gradient(135deg, #FFD166 0%, #FF9933 55%, #F26B21 100%);
     color: #0b0706;
     font-family: inherit;
     font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 5px 16px rgba(255, 153, 51, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.payment-popup-continue:hover {
+    background: linear-gradient(135deg, #FFD978 0%, #FFA43D 55%, #F27A2B 100%);
+    transform: translateY(-1px);
 }
 
 .consultation-picker {
@@ -663,11 +750,17 @@ button.btn-card {
     border: 0;
     border-radius: 8px;
     padding: 0.85rem 1rem;
-    background: #FF9933;
+    background: linear-gradient(135deg, #FFD166 0%, #FF9933 55%, #F26B21 100%);
     color: #0b0706;
     font-family: inherit;
     font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 5px 16px rgba(255, 153, 51, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.booking-submit:hover {
+    background: linear-gradient(135deg, #FFD978 0%, #FFA43D 55%, #F27A2B 100%);
+    transform: translateY(-1px);
 }
 
 .booking-status {

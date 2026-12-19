@@ -61,13 +61,18 @@
 .hero-tagline {
     margin: -0.55rem 0 1.35rem;
     color: #FFD700;
-    font-size: 0.92rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.08em;
 }
 
+.hero-tagline strong {
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
 .hero-section h1 {
-    font-size: clamp(2.35rem, 5vw, 4.25rem);
+    font-size: clamp(1.9rem, 4vw, 3.25rem);
     font-weight: 700;
     color: #FFFFFF;
     margin-bottom: 1.15rem;
@@ -99,7 +104,7 @@
 }
 
 .btn-primary {
-    background-color: #FF9933; /* Saffron primary button */
+    background: linear-gradient(135deg, #FFD166 0%, #FF9933 48%, #F26B21 100%);
     color: #0b0706;
     padding: 0.8rem 1.75rem;
     border-radius: 8px;
@@ -107,15 +112,16 @@
     font-weight: 600;
     font-size: 0.95rem;
     transition: all 0.2s ease;
-    box-shadow: 0 4px 14px rgba(255, 153, 51, 0.3);
+    box-shadow: 0 6px 18px rgba(255, 153, 51, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.38);
     border: 0;
     cursor: pointer;
     font-family: inherit;
 }
 
 .btn-primary:hover {
-    background-color: #ff881a;
+    background: linear-gradient(135deg, #FFD978 0%, #FFA43D 48%, #F27A2B 100%);
     transform: translateY(-2px);
+    box-shadow: 0 9px 24px rgba(255, 153, 51, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .btn-secondary {

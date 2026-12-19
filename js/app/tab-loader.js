@@ -27,6 +27,8 @@ loadTabMarkup()
     loadScript('js/app/router.js'),
     loadScript('js/components/chat.js')
   ]))
+  // REVIEWS LATER: Load a dedicated reviews script here, after tab markup exists,
+  // for example: loadScript('js/features/reviews.js').
   .then(() => loadScript('js/features/services.js'))
   .then(() => loadScript('js/components/booking.js'))
   .catch((error) => console.error(error));
