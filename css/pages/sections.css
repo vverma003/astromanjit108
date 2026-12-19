@@ -546,6 +546,8 @@ button.btn-card {
 
 .other-consultation {
     display: grid;
+    width: 100%;
+    min-width: 0;
     gap: 0.45rem;
     margin-top: 0.85rem;
 }
@@ -561,12 +563,16 @@ button.btn-card {
 
 .other-consultation input {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     border: 1px solid rgba(255, 153, 51, 0.28);
     border-radius: 8px;
     padding: 0.7rem;
     background: #0b0706;
     color: #FFFFFF;
     font-family: inherit;
+    font-size: 16px;
+    line-height: 1.25;
 }
 
 .booking-flow {

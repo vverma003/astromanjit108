@@ -28,6 +28,12 @@ const selectedConsultationName = document.getElementById('selected-consultation-
         return amount ? `₹${Number(amount).toLocaleString('en-IN')}` : 'To be confirmed';
       }
 
+      function hideOtherConsultation(resetDetails = true) {
+        if (document.activeElement === otherConsultationDetails) otherConsultationDetails.blur();
+        if (resetDetails) otherConsultationDetails.value = '';
+        document.getElementById('other-consultation').hidden = true;
+      }
+
       function applyServiceConfig() {
         document.querySelectorAll('.service-payment').forEach((button) => {
           const service = serviceConfig[button.dataset.service];
@@ -58,9 +64,7 @@ const selectedConsultationName = document.getElementById('selected-consultation-
           if (button.classList.contains('other-service')) {
             clearConsultationSelection();
             activateTab('booking');
-            consultationSelect.value = 'Other';
-            document.getElementById('other-consultation').hidden = false;
-            document.getElementById('other-consultation-details').focus();
+            selectConsultation('Other', '', serviceConfig.Other.amount);
             return;
           }
           selectConsultation(button.dataset.service, button.dataset.payment, button.dataset.amount);
@@ -119,7 +123,13 @@ const selectedConsultationName = document.getElementById('selected-consultation-
           bookingPay.removeAttribute('rel');
           bookingPay.setAttribute('aria-disabled', 'true');
         }
-        if (consultationSelect) consultationSelect.value = service.startsWith('Other') ? 'Other' : service;
+        const isOtherService = service.startsWith('Other');
+        if (consultationSelect) consultationSelect.value = isOtherService ? 'Other' : service;
+        if (isOtherService) {
+          document.getElementById('other-consultation').hidden = false;
+        } else {
+          hideOtherConsultation();
+        }
         updateConsultationPricing(showPopup);
       }
 
@@ -136,7 +146,7 @@ const selectedConsultationName = document.getElementById('selected-consultation-
         bookingPay.removeAttribute('target');
         bookingPay.removeAttribute('rel');
         bookingPay.setAttribute('aria-disabled', 'true');
-        document.getElementById('other-consultation').hidden = true;
+        hideOtherConsultation();
         if (consultationSelect) consultationSelect.value = '';
       }
 
@@ -150,11 +160,10 @@ const selectedConsultationName = document.getElementById('selected-consultation-
         if (option.value === 'Other') {
           document.getElementById('other-consultation').hidden = false;
           selectConsultation('Other', '', serviceConfig.Other.amount);
-          document.getElementById('other-consultation-details').focus();
           return;
         }
         paymentAmountPopup.hidden = true;
-        document.getElementById('other-consultation').hidden = true;
+        hideOtherConsultation();
         selectConsultation(option.value, option.dataset.payment, option.dataset.amount);
       });
 

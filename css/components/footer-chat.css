@@ -370,7 +370,7 @@ footer {
         min-height: 68px;
         height: auto;
         padding-inline: 0.65rem 2.25rem;
-        font-size: clamp(0.78rem, 3.8vw, 0.95rem);
+        font-size: 16px;
         line-height: 1.18;
         white-space: normal;
         overflow-wrap: anywhere;
