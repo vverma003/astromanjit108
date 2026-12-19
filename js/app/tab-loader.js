@@ -1,7 +1,7 @@
 const tabFiles = [
-  ['tab-about', 'tabs/about.html'],
-  ['tab-services', 'tabs/services.html'],
-  ['tab-schedule-session', 'tabs/schedule-session.html']
+  ['tab-about', 'pages/about.html'],
+  ['tab-services', 'pages/services.html'],
+  ['tab-schedule-session', 'pages/schedule-session.html']
 ];
 
 async function loadTabMarkup() {
@@ -24,9 +24,9 @@ function loadScript(src) {
 
 loadTabMarkup()
   .then(() => Promise.all([
-    loadScript('js/tabs.js'),
-    loadScript('js/chat.js')
+    loadScript('js/app/router.js'),
+    loadScript('js/components/chat.js')
   ]))
-  .then(() => loadScript('js/services.js'))
-  .then(() => loadScript('js/booking.js'))
+  .then(() => loadScript('js/features/services.js'))
+  .then(() => loadScript('js/components/booking.js'))
   .catch((error) => console.error(error));
