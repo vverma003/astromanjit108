@@ -1,5 +1,6 @@
 const calendarGrid = document.getElementById('calendar-grid');
       const calendarMonth = document.getElementById('calendar-month');
+      const calendarPrev = document.getElementById('calendar-prev');
       const selectedDateLabel = document.getElementById('selected-date');
       const bookingForm = document.getElementById('booking-form');
       const bookingStatus = document.getElementById('booking-status');
@@ -19,6 +20,8 @@ const calendarGrid = document.getElementById('calendar-grid');
         const month = calendarCursor.getMonth();
         const today = new Date();
         today.setHours(0, 0, 0, 0);
+        const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        calendarPrev.disabled = calendarCursor <= currentMonth;
         const unavailableSlots = getUnavailableSlots();
         const availableTimes = ['09:00 AM', '11:00 AM', '01:00 PM', '03:00 PM', '05:00 PM', '07:00 PM'];
         calendarMonth.textContent = calendarCursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
@@ -87,7 +90,12 @@ const calendarGrid = document.getElementById('calendar-grid');
         });
       }
 
-      document.getElementById('calendar-prev').addEventListener('click', () => {
+      calendarPrev.addEventListener('click', () => {
+        const today = new Date();
+        const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        if (calendarCursor <= currentMonth) {
+          return;
+        }
         calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() - 1, 1);
         renderCalendar();
       });

@@ -610,6 +610,11 @@ button.btn-card {
     cursor: pointer;
 }
 
+.calendar-nav:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
 .calendar-weekdays,
 .calendar-grid {
     display: grid;
