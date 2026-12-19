@@ -1,0 +1,90 @@
+<section id="booking" class="content-section tab-panel" aria-labelledby="booking-title">
+            <div class="section-header">
+                <h2 id="booking-title">Schedule Your Session</h2>
+                <p>Choose a preferred date, duration, and time. Your request remains pending until Manjit approves it.</p>
+            </div>
+
+            <div class="selected-consultation">
+                <div class="booking-service-action">
+                    <select id="consultation-select" class="booking-service-select" aria-label="Choose a consultation service">
+                        <option value="">Choose a Service</option>
+                        <option value="Natal Chart Blueprint">Natal Chart Blueprint</option>
+                        <option value="Marriage or Relationship">Marriage or Relationship</option>
+                        <option value="Career">Career</option>
+                        <option value="Health or Family">Health or Family</option>
+                        <option value="Remedial Prescription">Remedial Prescription</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <div class="other-consultation" id="other-consultation" hidden>
+                        <label for="other-consultation-details">Please describe the consultation you need</label>
+                        <input id="other-consultation-details" type="text" placeholder="Type of consultation">
+                    </div>
+                </div>
+                <a id="booking-pay" class="selected-consultation-amount" href="#" aria-disabled="true" aria-label="Selected consultation amount">
+                    <span>Amount</span>
+                    <strong id="selected-consultation-amount">—</strong>
+                </a>
+                <strong id="selected-consultation-name" hidden>No service selected</strong>
+            </div>
+
+            <div class="payment-amount-popup" id="payment-amount-popup" hidden role="dialog" aria-modal="true" aria-labelledby="payment-popup-title">
+                <div class="payment-popup-card">
+                    <button type="button" class="payment-popup-close" id="payment-popup-close" aria-label="Close">×</button>
+                    <span id="payment-popup-title">Payment amount</span>
+                    <strong id="payment-popup-amount">₹0</strong>
+                    <p id="payment-popup-service"></p>
+                    <button type="button" class="payment-popup-continue" id="payment-popup-continue">Continue</button>
+                </div>
+            </div>
+
+            <div class="booking-wrapper booking-flow">
+                <div class="booking-calendar-panel">
+                    <div class="calendar-heading">
+                        <button type="button" class="calendar-nav" id="calendar-prev" aria-label="Previous month">‹</button>
+                        <h3 id="calendar-month"></h3>
+                        <button type="button" class="calendar-nav" id="calendar-next" aria-label="Next month">›</button>
+                    </div>
+                    <div class="calendar-weekdays" aria-hidden="true">
+                        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Choose a booking date"></div>
+                </div>
+
+                <form class="booking-details" id="booking-form">
+                    <h3>Your preferred slot</h3>
+                    <p class="selected-date" id="selected-date">Select a date</p>
+
+                    <fieldset class="duration-options">
+                        <legend>Session duration</legend>
+                        <label><input type="radio" name="duration" value="1 hour" checked><span data-duration="1">1 Hour</span></label>
+                        <label><input type="radio" name="duration" value="2 hours"><span data-duration="2">2 Hours</span></label>
+                        <label><input type="radio" name="duration" value="3 hours"><span data-duration="3">3 Hours</span></label>
+                        <label><input type="radio" name="duration" value="4 hours"><span data-duration="4">4 Hours</span></label>
+                    </fieldset>
+
+                    <fieldset class="time-options">
+                        <legend>Available time slots</legend>
+                        <div id="time-grid">
+                            <label><input type="radio" name="time" value="09:00 AM" required><span>09:00 AM</span></label>
+                            <label><input type="radio" name="time" value="11:00 AM"><span>11:00 AM</span></label>
+                            <label><input type="radio" name="time" value="01:00 PM"><span>01:00 PM</span></label>
+                            <label><input type="radio" name="time" value="03:00 PM"><span>03:00 PM</span></label>
+                            <label><input type="radio" name="time" value="05:00 PM"><span>05:00 PM</span></label>
+                            <label><input type="radio" name="time" value="07:00 PM"><span>07:00 PM</span></label>
+                        </div>
+                    </fieldset>
+
+                    <div class="booking-contact">
+                        <label for="booking-name">Name <span class="required-field" aria-hidden="true">*</span></label>
+                        <input id="booking-name" name="name" type="text" required>
+                        <label for="booking-contact">Email/Mobile <span class="required-field" aria-hidden="true">*</span></label>
+                        <input id="booking-contact" name="contact" type="text" required>
+                        <label for="booking-notes">Notes (optional)</label>
+                        <textarea id="booking-notes" name="notes" rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="booking-submit">Request this slot</button>
+                    <p class="booking-status" id="booking-status" role="status"></p>
+                </form>
+            </div>
+        </section>

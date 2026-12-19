@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AstroManjit108</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="assests/favicon.png">
+    <link rel="apple-touch-icon" href="assests/favicon.png">
     <link rel="stylesheet" href="style.css">
     <!-- Google Fonts for Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,14 +17,14 @@
     <!-- Professional Glassmorphism Navigation Bar -->
     <header class="site-header">
         <div class="nav-container">
-            <div class="brand-title">
-                <span class="brand-icon">✦</span> AstroManjit108
-            </div>
-            <nav class="nav-tabs">
-                <a href="#services" class="tab-link">Services</a>
-                <a href="#birth-chart" class="tab-link">Free Birth Chart</a>
-                <a href="#categories" class="tab-link">Categories</a>
-                <a href="#booking" class="tab-link highlight-tab">Book A Session</a>
+            <button class="brand-title" type="button" data-home aria-label="Go to home page">
+                <img class="brand-icon" src="assests/Icon_AstroManjit108.jpg" alt="">
+                AstroManjit108
+            </button>
+            <nav class="nav-tabs" aria-label="Main navigation">
+                <button class="tab-link" type="button" data-tab="about">About Us</button>
+                <button class="tab-link" type="button" data-tab="services">Services</button>
+                <button class="tab-link highlight-tab" type="button" data-tab="booking">Schedule a Session</button>
             </nav>
         </div>
     </header>
@@ -31,67 +33,70 @@
     <section class="hero-section">
         <div class="hero-content">
             <div class="badge-tag">✦ ASTROLOGY PRESCRIPTIONS & GUIDANCE</div>
+            <p class="hero-tagline">Practicing Since 2018 | Trusted by 1000s</p>
             <h1>Wellness Through The Language Of Astrology</h1>
             <p class="hero-desc">Custom cosmic blueprints, deep transit forecasts, and mindful alignment strategies designed to navigate your path forward.</p>
             <div class="hero-cta-group">
-                <a href="#services" class="btn-primary">Explore Packages</a>
-                <a href="#booking" class="btn-secondary">Schedule Consultation</a>
+                <button type="button" class="btn-primary tab-action" data-tab="services">Explore Packages</button>
+                <button type="button" class="btn-secondary tab-action" data-tab="booking">Schedule Consultation</button>
+                <a class="btn-secondary" href="https://www.youtube.com/@AstroManjit108/community" target="_blank" rel="noopener">Join the Community</a>
             </div>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="content-section">
-        <div class="section-header">
-            <h2>Consultation Prescriptions</h2>
-            <p>Select your personalized reading tier below to begin your journey.</p>
-        </div>
-        <div class="card-container">
-            <div class="card">
-                <div class="card-badge">Essential</div>
-                <h3>Natal Chart Blueprint</h3>
-                <p>Core planetary placements, houses, and personalized reflection notes tailored to your psyche.</p>
-                <p class="price">₹5000</p>
-                <a href="YOUR_STRIPE_PAYMENT_LINK_1" class="btn-card" target="_blank">Pay & Proceed</a>
-            </div>
-            <div class="card featured-card">
-                <div class="card-badge highlight-badge">Most Popular</div>
-                <h3>Remedial Prescription</h3>
-                <p>Comprehensive transit outlook paired with tailored lifestyle remedies, timing strategies, and focus points.</p>
-                <p class="price">₹ 7500</p>
-                <a href="YOUR_STRIPE_PAYMENT_LINK_2" class="btn-card highlight-btn" target="_blank">Pay & Proceed</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Booking Section (Cal.com Embed Container) -->
-    <section id="booking" class="content-section">
-        <div class="section-header">
-            <h2>Schedule Your Session</h2>
-            <p>Already completed your payment? Select your preferred time slot below. Please keep your birth date, exact time, and location ready.</p>
-        </div>
-        
-        <div class="booking-wrapper">
-            <!-- Cal.com Inline Embed Code Container -->
-            <div id="my-cal-inline"></div>
-        </div>
-    </section>
+    <main>
+        <div id="tab-about"></div>
+        <div id="tab-services"></div>
+        <div id="tab-schedule-session"></div>
+    </main>
 
     <footer>
         <div class="footer-content">
+            <div class="social-links" aria-label="Social media links">
+                <a href="https://www.instagram.com/astromanjit108/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/@astromanjit108" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7a3 3 0 0 0-2.1-2.1C18.9 4.8 12 4.8 12 4.8s-6.9 0-8.5.4A3 3 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a3 3 0 0 0 2.1 2.1c1.6.4 8.5.4 8.5.4s6.9 0 8.5-.4a3 3 0 0 0 2.1-2.1C23 15.2 23 12 23 12zM9.7 15.5v-7l6 3.5-6 3.5z"/></svg>
+                </a>
+                <a href="mailto:manjitverma003@gmail.com" aria-label="Email manjitverma003@gmail.com" title="Email">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </a>
+            </div>
             <p>&copy; 2026 AstroManjit108. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Script to load Cal.com widget -->
-    <script type="text/javascript">
-      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; cal.init = function () { p(cal, arguments); }; cal.loaded = true; } p(cal, ar); }; }).window(this, 0, "cal");
-      Cal("init", {styles:{branding:{brandColor:"#FF9933"}}, hideEventTypeDetails: false, layout: "month_view"});
-      Cal.ns.yourEventType = "your-event-slug";
-      Cal.ns.yourEventType.inline({
-        elementRef: document.getElementById("my-cal-inline"),
-        calLink: "your-calcom-username/your-event-slug",
-      });
-    </script>
+    <div class="chat-widget" aria-live="polite">
+        <button class="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel">
+            <svg class="chat-launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 14.7 21l-3.8-7.9L3 9.3 21 3zM10.9 13.1 21 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="chat-launcher-text">Write to Me</span>
+        </button>
+        <div class="chat-panel" id="chat-panel" role="dialog" aria-modal="true" aria-labelledby="chat-title" hidden>
+            <div class="chat-modal">
+                <div class="chat-header">
+                    <div class="chat-title" id="chat-title">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 14.7 21l-3.8-7.9L3 9.3 21 3zM10.9 13.1 21 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <strong>Write to Me</strong>
+                    </div>
+                    <button class="chat-close" type="button" aria-label="Close chat">×</button>
+                </div>
+                <form class="chat-form" action="mailto:manjitverma003@gmail.com" method="post" enctype="text/plain">
+                    <label for="chat-name">Name: <span class="required-field" aria-hidden="true">*</span></label>
+                    <input id="chat-name" name="name" type="text" placeholder="Your Name" required>
+
+                    <label for="chat-contact">Email/Mobile: <span class="required-field" aria-hidden="true">*</span></label>
+                    <input id="chat-contact" name="contact" type="text" placeholder="Email/Mobile" required>
+
+                    <label for="chat-message">Message: <span class="required-field" aria-hidden="true">*</span></label>
+                    <textarea id="chat-message" name="message" rows="4" placeholder="Your Message..." required></textarea>
+                    <button type="submit" class="chat-send">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/tab-loader.js"></script>
+
 </body>
 </html>

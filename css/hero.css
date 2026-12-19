@@ -1,0 +1,141 @@
+/* Modern Hero Section */
+.hero-section {
+    text-align: center;
+    min-height: calc(100vh - 68px);
+    display: grid;
+    place-items: center;
+    padding: 6rem 1.5rem 5.5rem;
+    background:
+        radial-gradient(circle at 50% 38%, rgba(255, 153, 51, 0.10) 0%, rgba(38, 18, 11, 0.28) 25%, transparent 52%),
+        radial-gradient(circle at center, #26120b 0%, #0b0706 72%);
+    border-bottom: 1px solid rgba(255, 153, 51, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before,
+.hero-section::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255, 153, 51, 0.10);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-section::before {
+    top: 18%;
+    left: -150px;
+}
+
+.hero-section::after {
+    right: -150px;
+    bottom: 12%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 980px;
+}
+
+.hero-section.hidden {
+    display: none;
+}
+
+.badge-tag {
+    display: inline-block;
+    background: rgba(255, 153, 51, 0.1);
+    border: 1px solid rgba(255, 153, 51, 0.3);
+    color: #FF9933; /* Saffron */
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.15rem;
+}
+
+.hero-tagline {
+    margin: -0.55rem 0 1.35rem;
+    color: #FFD700;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.hero-section h1 {
+    font-size: clamp(2.35rem, 5vw, 4.25rem);
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 1.15rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    letter-spacing: -1.5px;
+    line-height: 1.08;
+}
+
+.hero-desc {
+    color: #9CA3AF;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    max-width: 680px;
+    margin: 0 auto 2.75rem auto;
+    line-height: 1.75;
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 0.85rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hero-cta-group .btn-primary,
+.hero-cta-group .btn-secondary {
+    min-width: 190px;
+}
+
+.btn-primary {
+    background-color: #FF9933; /* Saffron primary button */
+    color: #0b0706;
+    padding: 0.8rem 1.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(255, 153, 51, 0.3);
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-primary:hover {
+    background-color: #ff881a;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.8rem 1.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-secondary:hover {
+    border-color: #FFD700;
+    color: #FFD700;
+    background-color: rgba(255, 215, 0, 0.05);
+}
+
+/* Content Sections */

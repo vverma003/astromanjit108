@@ -1,0 +1,394 @@
+footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #6B7280;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255, 153, 51, 0.1);
+    background-color: #070403;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+}
+
+.social-links a {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    color: #FF9933;
+    border: 1px solid rgba(255, 153, 51, 0.35);
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.social-links a:hover {
+    color: #0b0706;
+    background-color: #FF9933;
+    transform: translateY(-2px);
+}
+
+.social-links svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.chat-widget {
+    position: static;
+}
+
+.chat-launcher {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 999;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.85rem 1.1rem;
+    background: #D32F2F;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.chat-launcher:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 28px rgba(211, 47, 47, 0.65), 0 0 22px rgba(255, 153, 51, 0.55);
+    filter: brightness(1.12);
+}
+
+.chat-launcher:focus-visible {
+    outline: 2px solid #FFD700;
+    outline-offset: 3px;
+}
+
+.chat-launcher[hidden] {
+    display: none;
+}
+
+.chat-launcher-icon {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+}
+
+.chat-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(11, 7, 6, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.chat-panel[hidden] {
+    display: none;
+}
+
+.chat-modal {
+    width: min(500px, 100%);
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    background: #140d0a;
+    border: 1px solid rgba(255, 153, 51, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    background: #26120b;
+    border-bottom: 1px solid rgba(255, 153, 51, 0.2);
+}
+
+.chat-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.chat-title strong {
+    color: #FFFFFF;
+    font-size: 1.2rem;
+}
+
+.chat-title svg {
+    width: 18px;
+    height: 18px;
+    color: #FF9933;
+}
+
+.chat-close {
+    border: 0;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.chat-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+}
+
+.chat-form label {
+    color: #D1D5DB;
+    font-size: 0.85rem;
+}
+
+.chat-form input,
+.chat-form textarea {
+    resize: vertical;
+    border: 1px solid rgba(255, 153, 51, 0.35);
+    border-radius: 8px;
+    padding: 0.75rem;
+    background: #0b0706;
+    color: #FFFFFF;
+    font-family: inherit;
+}
+
+.chat-form textarea {
+    min-height: 110px;
+}
+
+.chat-send {
+    border: 0;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    background: #FF9933;
+    color: #0b0706;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .chat-launcher {
+        right: 1rem;
+        bottom: 1rem;
+        width: 52px;
+        height: 52px;
+        justify-content: center;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .chat-launcher-text {
+        display: none;
+    }
+
+    .chat-panel {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .site-header {
+        padding: 0.85rem 1.25rem;
+    }
+
+    .nav-container {
+        justify-content: center;
+    }
+
+    .nav-tabs {
+        justify-content: center;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding: 5.5rem 1.25rem 4.5rem;
+    }
+
+    .content-section {
+        padding: 3.75rem 1.25rem;
+    }
+
+    .profile-layout {
+        grid-template-columns: minmax(180px, 260px) 1fr;
+        gap: 1.75rem;
+    }
+}
+
+@media (max-width: 680px) {
+    .brand-title {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-tabs {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.4rem;
+    }
+
+    .tab-link {
+        min-height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.45rem 0.35rem;
+        text-align: center;
+        font-size: 0.78rem;
+    }
+
+    .hero-section {
+        padding: 4.25rem 1rem 3.25rem;
+    }
+
+    .hero-section h1 {
+        font-size: clamp(2rem, 10vw, 2.75rem);
+        letter-spacing: -0.8px;
+    }
+
+    .hero-desc {
+        font-size: 1rem;
+    }
+
+    .hero-cta-group {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: min(100%, 360px);
+        margin-inline: auto;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+
+    .content-section {
+        padding: 3rem 1rem;
+    }
+
+    .section-header {
+        margin-bottom: 2rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .about-card {
+        padding: 1.5rem;
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .bio-photo {
+        max-width: 280px;
+    }
+
+    .booking-wrapper {
+        padding: 1rem;
+    }
+
+    .selected-consultation {
+        width: min(100%, 460px);
+        height: fit-content !important;
+        min-height: 0 !important;
+        max-height: none;
+        align-self: center;
+        flex: none;
+        gap: 0.75rem;
+        margin-inline: auto;
+        padding: 0.75rem;
+        align-items: stretch;
+        flex-direction: column;
+        overflow: visible;
+    }
+
+    .booking-service-action {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        flex: none;
+    }
+
+    .booking-service-select {
+        min-height: 68px;
+        height: auto;
+        padding-inline: 0.65rem 2.25rem;
+        font-size: clamp(0.78rem, 3.8vw, 0.95rem);
+        line-height: 1.18;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .selected-consultation-amount {
+        width: 100%;
+        min-height: 68px;
+        align-items: center;
+    }
+
+    .selected-consultation-amount strong {
+        font-size: clamp(1rem, 5vw, 1.2rem);
+        overflow-wrap: anywhere;
+    }
+
+    .booking-pay {
+        width: 100%;
+    }
+
+    #time-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    footer {
+        padding: 2.25rem 1rem;
+    }
+
+    .chat-launcher {
+        max-width: calc(100vw - 2rem);
+        font-size: 0.9rem;
+        padding: 0.75rem 1rem;
+    }
+}
+
+@media (min-width: 1500px) {
+    .nav-container,
+    .content-section {
+        max-width: 1320px;
+    }
+
+    .hero-section {
+        padding-top: 8.5rem;
+        padding-bottom: 6.5rem;
+    }
+
+    .card-container {
+        gap: 2.5rem;
+    }
+}
