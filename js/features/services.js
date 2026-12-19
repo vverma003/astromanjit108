@@ -4,9 +4,15 @@ const selectedConsultationName = document.getElementById('selected-consultation-
       const paymentAmountPopup = document.getElementById('payment-amount-popup');
       const paymentPopupAmount = document.getElementById('payment-popup-amount');
       const paymentPopupService = document.getElementById('payment-popup-service');
+      const otherConsultationDetails = document.getElementById('other-consultation-details');
       const paymentLinks = {};
       const serviceAmounts = {};
       let selectedHourlyRate = 0;
+
+      otherConsultationDetails.value = '';
+      window.addEventListener('pageshow', (event) => {
+        if (!event.persisted) otherConsultationDetails.value = '';
+      });
 
       // Update hourly prices in this one configuration to synchronize all service displays and calculations.
       const serviceConfig = {
@@ -131,7 +137,6 @@ const selectedConsultationName = document.getElementById('selected-consultation-
         bookingPay.removeAttribute('rel');
         bookingPay.setAttribute('aria-disabled', 'true');
         document.getElementById('other-consultation').hidden = true;
-        document.getElementById('other-consultation-details').value = '';
         if (consultationSelect) consultationSelect.value = '';
       }
 
@@ -144,15 +149,19 @@ const selectedConsultationName = document.getElementById('selected-consultation-
         }
         if (option.value === 'Other') {
           document.getElementById('other-consultation').hidden = false;
+          selectConsultation('Other', '', serviceConfig.Other.amount);
           document.getElementById('other-consultation-details').focus();
           return;
         }
+        paymentAmountPopup.hidden = true;
+        document.getElementById('other-consultation').hidden = true;
         selectConsultation(option.value, option.dataset.payment, option.dataset.amount);
       });
 
       document.getElementById('other-consultation-details').addEventListener('change', (event) => {
+        if (consultationSelect.value !== 'Other') return;
         const details = event.target.value.trim();
-        if (details) selectConsultation(`Other — ${details}`, '', serviceConfig.Other.amount);
+        if (details) selectConsultation(`Other — ${details}`, '', serviceConfig.Other.amount, false);
       });
 
       document.querySelectorAll('input[name="duration"]').forEach((input) => {
