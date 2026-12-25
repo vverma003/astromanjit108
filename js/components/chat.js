@@ -39,10 +39,18 @@ const chatWidget = document.querySelector('.chat-widget');
         chatStatus.textContent = '';
 
         try {
+          const formData = new FormData(chatForm);
+          const payload = Object.fromEntries(
+            Array.from(formData.entries()).map(([key, value]) => [key, String(value)])
+          );
+
           const response = await fetch(chatForm.action, {
             method: 'POST',
-            body: new FormData(chatForm),
-            headers: { Accept: 'application/json' }
+            body: JSON.stringify(payload),
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/json'
+            }
           });
 
           if (!response.ok) {
