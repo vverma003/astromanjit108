@@ -219,6 +219,19 @@ footer {
     transform: translateY(-1px);
 }
 
+.chat-send:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+.chat-form-status {
+    min-height: 1.25rem;
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
 @media (max-width: 480px) {
     .chat-launcher {
         right: 1rem;
