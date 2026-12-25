@@ -144,7 +144,7 @@ const calendarGrid = document.getElementById('calendar-grid');
         ].join('\n'));
         bookingStatus.textContent = 'Pending approval. An email draft for Manjit will now open.';
         updateTimeAvailability();
-        window.location.href = `mailto:manjitverma003@gmail.com?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:jupiterastro09@gmail.com?subject=${subject}&body=${body}`;
       });
 
       renderCalendar();
