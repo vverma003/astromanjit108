@@ -1,4 +1,4 @@
-const bookingApiUrl = 'https://script.google.com/macros/s/AKfycbwng3HudDDZObXvSkd03J2xQGrVos2m4hF-Ohic6YYLIADF8IWq4UWFFmNQ_xZ9iE41Dw/exec';
+const bookingApiUrl = 'https://script.google.com/macros/s/AKfycbyLADzeQbIG_L6SGDJNEbwl_HeWk_N4Czg8nPlhYKzh82WIJiR0qTbZDcAE5USTamD7kQ/exec';
 const calendarGrid = document.getElementById('calendar-grid');
 const calendarMonth = document.getElementById('calendar-month');
 const calendarPrev = document.getElementById('calendar-prev');
