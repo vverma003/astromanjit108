@@ -17,6 +17,9 @@ function activateTab(tabName, updateHash = true) {
   if (updateHash && tabHashes[tabName] && window.location.hash !== tabHashes[tabName]) {
     history.pushState({ tab: tabName }, '', tabHashes[tabName]);
   }
+  if (tabName === 'booking' && typeof window.refreshBookingAvailability === 'function') {
+    window.refreshBookingAvailability();
+  }
 }
 
 document.querySelectorAll('[data-tab]').forEach((control) => {

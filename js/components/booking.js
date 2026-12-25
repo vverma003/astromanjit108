@@ -5,7 +5,57 @@ const calendarPrev = document.getElementById('calendar-prev');
 const selectedDateLabel = document.getElementById('selected-date');
 const bookingForm = document.getElementById('booking-form');
 const bookingStatus = document.getElementById('booking-status');
-let calendarCursor = new Date();
+const BOOKING_TIMEZONE = 'Asia/Kolkata';
+
+function getIstNowParts() {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: BOOKING_TIMEZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  }).formatToParts(new Date());
+
+  const get = (type) => Number(parts.find((p) => p.type === type).value);
+  const hour = get('hour') === 24 ? 0 : get('hour');
+  return {
+    year: get('year'),
+    month: get('month') - 1,
+    day: get('day'),
+    minutesOfDay: hour * 60 + get('minute')
+  };
+}
+
+function getIstToday() {
+  const { year, month, day } = getIstNowParts();
+  return new Date(year, month, day);
+}
+
+function parseSlotMinutes(timeStr) {
+  const match = String(timeStr).match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+  if (!match) return 0;
+  let hour = Number(match[1]);
+  const minute = Number(match[2]);
+  const meridiem = match[3].toUpperCase();
+  if (meridiem === 'PM' && hour < 12) hour += 12;
+  if (meridiem === 'AM' && hour === 12) hour = 0;
+  return hour * 60 + minute;
+}
+
+function isSlotUnavailable(date, time, unavailableList) {
+  if (unavailableList.includes(slotKey(date, time))) return true;
+  const istNow = getIstNowParts();
+  const istToday = new Date(istNow.year, istNow.month, istNow.day);
+  if (date < istToday) return true;
+  if (toDateKey(date) === toDateKey(istToday)) {
+    return parseSlotMinutes(time) <= istNow.minutesOfDay;
+  }
+  return false;
+}
+
+let calendarCursor = getIstToday();
 calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth(), 1);
 let selectedDate = null;
 let unavailableSlots = [];
@@ -103,8 +153,7 @@ function loadAvailability() {
 function renderCalendar() {
   const year = calendarCursor.getFullYear();
   const month = calendarCursor.getMonth();
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const today = getIstToday();
   const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
   calendarPrev.disabled = calendarCursor <= currentMonth;
   const unavailable = getUnavailableSlots();
@@ -126,7 +175,7 @@ function renderCalendar() {
     button.className = 'calendar-day';
     button.textContent = day;
     button.setAttribute('role', 'gridcell');
-    const fullyBooked = availableTimes.every((time) => unavailable.includes(slotKey(date, time)));
+    const fullyBooked = availableTimes.every((time) => isSlotUnavailable(date, time, unavailable));
     if (date < today) {
       button.disabled = true;
       button.classList.add('past-date');
@@ -154,7 +203,7 @@ function updateTimeAvailability() {
   document.querySelectorAll('#time-grid label').forEach((label) => {
     const input = label.querySelector('input');
     const time = input.value;
-    const isUnavailable = Boolean(selectedDate && unavailable.includes(slotKey(selectedDate, time)));
+    const isUnavailable = Boolean(selectedDate && isSlotUnavailable(selectedDate, time, unavailable));
     input.disabled = isUnavailable;
     if (isUnavailable) input.checked = false;
     label.classList.toggle('unavailable-slot', isUnavailable);
@@ -164,7 +213,7 @@ function updateTimeAvailability() {
 }
 
 calendarPrev.addEventListener('click', () => {
-  const today = new Date();
+  const today = getIstToday();
   const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
   if (calendarCursor <= currentMonth) return;
   calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() - 1, 1);
@@ -191,8 +240,7 @@ bookingForm.addEventListener('submit', async (event) => {
   }
 
   const unavailable = getUnavailableSlots();
-  const key = slotKey(selectedDate, time);
-  if (unavailable.includes(key)) {
+  if (isSlotUnavailable(selectedDate, time, unavailable)) {
     bookingStatus.textContent = 'That slot is unavailable. Please choose another time.';
     updateTimeAvailability();
     return;
@@ -221,6 +269,7 @@ bookingForm.addEventListener('submit', async (event) => {
     });
     bookingStatus.textContent = 'Your request was sent. It remains pending until Manjit confirms it.';
     bookingForm.reset();
+    loadAvailability();
   } catch (error) {
     console.error(error);
     bookingStatus.textContent = 'Unable to send the request. Please try again.';
@@ -228,6 +277,8 @@ bookingForm.addEventListener('submit', async (event) => {
     submitButton.disabled = false;
   }
 });
+
+window.refreshBookingAvailability = loadAvailability;
 
 renderCalendar();
 loadAvailability();
