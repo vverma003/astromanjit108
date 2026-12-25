@@ -25,8 +25,17 @@ function normalizeSlot(slot) {
   if (/^\d{4}-\d{2}-\d{2}/.test(dateKey)) {
     dateKey = dateKey.slice(0, 10);
   } else {
-    const parsedDate = new Date(dateKey);
-    if (!Number.isNaN(parsedDate.getTime())) dateKey = toDateKey(parsedDate);
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const dateMatch = dateKey.match(/(?:^|\s)([A-Z][a-z]{2})\s+(\d{1,2})\s+(\d{4})(?:\s|$)/);
+    if (dateMatch) {
+      const month = monthNames.indexOf(dateMatch[1]);
+      if (month >= 0) {
+        dateKey = `${dateMatch[3]}-${String(month + 1).padStart(2, '0')}-${String(Number(dateMatch[2])).padStart(2, '0')}`;
+      }
+    } else {
+      const parsedDate = new Date(dateKey);
+      if (!Number.isNaN(parsedDate.getTime())) dateKey = toDateKey(parsedDate);
+    }
   }
 
   const rawTime = [timePart, ...remaining].join('|').trim();
