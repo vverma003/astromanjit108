@@ -29,7 +29,25 @@ function normalizeSlot(slot) {
     if (!Number.isNaN(parsedDate.getTime())) dateKey = toDateKey(parsedDate);
   }
 
-  return `${dateKey}|${[timePart, ...remaining].join('|').trim()}`;
+  const rawTime = [timePart, ...remaining].join('|').trim();
+  const timeMatch = rawTime.match(/(\d{1,2}):(\d{2})(?:\s*(AM|PM))?/i);
+  let normalizedTime = rawTime;
+  if (timeMatch) {
+    let hour = Number(timeMatch[1]);
+    const minute = timeMatch[2];
+    const meridiem = timeMatch[3]?.toUpperCase();
+
+    if (meridiem) {
+      if (meridiem === 'PM' && hour < 12) hour += 12;
+      if (meridiem === 'AM' && hour === 12) hour = 0;
+    }
+
+    const period = hour >= 12 ? 'PM' : 'AM';
+    const displayHour = hour % 12 || 12;
+    normalizedTime = `${String(displayHour).padStart(2, '0')}:${minute} ${period}`;
+  }
+
+  return `${dateKey}|${normalizedTime}`;
 }
 
 function getUnavailableSlots() {
