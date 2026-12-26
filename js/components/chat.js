@@ -40,23 +40,24 @@ const chatWidget = document.querySelector('.chat-widget');
 
         try {
           const formData = new FormData(chatForm);
-          const payload = Object.fromEntries(
-            Array.from(formData.entries()).map(([key, value]) => [key, String(value)])
-          );
+          if (String(formData.get('_gotcha') || '').trim()) {
+            chatForm.reset();
+            chatStatus.textContent = 'Thank you! Your message has been sent.';
+            return;
+          }
 
-          const response = await fetch(chatForm.action, {
-            method: 'POST',
-            body: JSON.stringify(payload),
-            headers: {
-              Accept: 'application/json',
-              'Content-Type': 'application/json'
-            }
+          const payload = new URLSearchParams({
+            action: 'chat',
+            name: String(formData.get('name') || '').trim(),
+            contact: String(formData.get('contact') || '').trim(),
+            message: String(formData.get('message') || '').trim()
           });
 
-          if (!response.ok) {
-            const result = await response.json().catch(() => null);
-            throw new Error(result?.errors?.map((error) => error.message).join(', ') || 'Unable to send your message.');
-          }
+          await fetch(chatForm.action, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: payload
+          });
 
           chatForm.reset();
           chatStatus.textContent = 'Thank you! Your message has been sent.';
